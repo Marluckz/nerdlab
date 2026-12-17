@@ -1,111 +1,78 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NerdLab | vitrine</title>
+<title>NerdLab | achados geek</title>
+<meta name="description" content="achados geek pra decorar o quarto e presentear: anime, filme, série, herói e jogo. Compra direto no Mercado Livre ou na Shopee.">
+<script>(function(){var a=location.hash.slice(1);if(a&&["simpsons", "naruto", "vingadores", "onepiece"].indexOf(a)>-1)location.replace(a+'.html')})()</script>
 <link href="https://fonts.googleapis.com/css2?family=Rock+Salt&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#121212;color:#f5f5f5;font-family:Inter,system-ui,sans-serif}
-header{text-align:center;padding:32px 18px 10px}
-.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #FF7A1A}
-h1{font-family:'Rock Salt',cursive;font-size:24px;margin:14px 0 6px;font-weight:400}
+body{overflow-x:hidden;background:#121212;color:#f5f5f5;font-family:Inter,system-ui,sans-serif;line-height:1.45}
+a{color:inherit}
+[hidden]{display:none!important}
+.topo{display:flex;align-items:center;gap:10px;padding:14px 16px;max-width:720px;margin:0 auto;text-decoration:none}
+.topo img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #FF7A1A}
+.topo b{font-family:'Rock Salt',cursive;font-weight:400;font-size:17px}
+main{max-width:720px;margin:0 auto;padding:16px 14px 30px}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.card{background:#1d1d1d;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;display:block}
+.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.nome{font-size:14px;font-weight:600;line-height:1.3}
+.preco{font-size:18px;font-weight:800;color:#FF7A1A}
+.meta{font-size:12px;opacity:.7;flex:1}
+.btn{background:#FF7A1A;color:#111;font-weight:800;text-align:center;border-radius:30px;padding:9px;font-size:13px;text-decoration:none;margin-top:4px}
+.nota{font-size:12px;opacity:.6;margin-top:16px;text-align:center}
+footer{max-width:720px;margin:0 auto;padding:18px 18px 36px;font-size:12px;opacity:.6;border-top:1px solid #2a2a2a}
+footer p{margin-top:8px}
+header{text-align:center;padding:30px 18px 6px}
+.avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #FF7A1A}
+h1{font-family:'Rock Salt',cursive;font-size:24px;margin:12px 0 4px;font-weight:400}
 .frase{opacity:.85;font-size:15px}
-.aviso{font-size:12px;opacity:.6;margin-top:8px}
-.busca{display:block;width:calc(100% - 36px);max-width:560px;margin:18px auto 6px;padding:12px 16px;border-radius:30px;
-  border:1px solid #333;background:#1d1d1d;color:#fff;font-size:15px}
-main{max-width:720px;margin:0 auto;padding:6px 14px 50px}
-section{margin-top:26px;scroll-margin-top:12px}
-.cab{position:relative;border-radius:18px;overflow:hidden;background:#222}
-.capa{width:100%;height:170px;object-fit:cover;object-position:50% 72%;display:block;filter:brightness(.55)}
-.cab h2{position:absolute;left:16px;right:16px;bottom:14px;font-family:'Rock Salt',cursive;font-weight:400;font-size:19px;
-  text-shadow:0 2px 10px #000}
-.cab:not(:has(img)) h2{position:static;padding:16px}
-.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
-.card{background:#1d1d1d;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px;flex:1}
-.nome{font-size:14px;font-weight:600;line-height:1.3;flex:1}
-.btn{background:#FF7A1A;color:#111;font-weight:800;text-align:center;border-radius:30px;padding:9px;font-size:13px}
-.vazio{text-align:center;opacity:.7;margin-top:40px}
-footer{text-align:center;font-size:12px;opacity:.55;padding:0 18px 30px}
+.busca{display:block;width:100%;margin:16px 0 4px;padding:12px 16px;border-radius:30px;border:1px solid #333;background:#1d1d1d;color:#fff;font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid #333;background:#1d1d1d;color:#eee;border-radius:30px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
+.chip.on{background:#FF7A1A;border-color:#FF7A1A;color:#111}
+.temas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.tema{position:relative;display:block;border-radius:16px;overflow:hidden;background:#222;aspect-ratio:4/5;text-decoration:none}
+.tema img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.62)}
+.tt{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:4px}
+.tt span{font-size:11px;font-weight:600;opacity:.85;text-shadow:0 1px 6px #000}
+.tt b{font-family:'Rock Salt',cursive;font-weight:400;font-size:15px;line-height:1.35;text-shadow:0 2px 10px #000}
+.de{font-size:12px;opacity:.6;margin-top:-2px}
+.de a{color:#FF7A1A;text-decoration:none;font-weight:600}
+.vazio{text-align:center;opacity:.7;margin-top:30px}
+.como{background:#1d1d1d;border-radius:14px;padding:12px 14px;margin-top:6px;font-size:13px;opacity:.85}
 </style></head><body>
-<header><img class="avatar" src="avatar.jpg" alt=""><h1>NerdLab</h1><div class="frase">achados geek pra sua casa: anime, filme e herói sem gastar uma fortuna</div>
-<div class="aviso">Links de afiliado: posso ganhar comissão, sem custo extra pra você. Preço e estoque na loja.</div></header>
-<input class="busca" placeholder="Procurar achado..." oninput="filtrar(this.value)">
-<main><section id="simpsons" data-busca="achados que o homer aprovaria (os simpsons) relógio de pêndulo duff / moe&#x27;s (mdf) caneca duff beer porcelana 300 ml meias simpsons cano longo almofada rosquinha (donut) 40 cm placa área restrita não entre (simpsons) 20x20 boneco articulado homer 7 cm quadro mosaico bar do moe 5 peças luminoso led moe&#x27;s bar">
-  <div class="cab"><img class="capa" src="simpsons-capa.jpg" alt="achados que o Homer aprovaria (Os Simpsons)" loading="lazy"><h2>achados que o Homer aprovaria (Os Simpsons)</h2></div>
-  <div class="grade"><a class="card" href="https://meli.la/24Rb8q4" target="_blank" rel="sponsored noopener">
-  <img src="simpsons-geek-0017.jpg" alt="Relógio de pêndulo Duff / Moe&#x27;s (MDF)" loading="lazy"><div class="info"><div class="nome">Relógio de pêndulo Duff / Moe&#x27;s (MDF)</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://meli.la/2gnZGkk" target="_blank" rel="sponsored noopener">
-  <img src="simpsons-geek-0018.jpg" alt="Caneca Duff Beer porcelana 300 ml" loading="lazy"><div class="info"><div class="nome">Caneca Duff Beer porcelana 300 ml</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://s.shopee.com.br/2LaiYd3eQ0" target="_blank" rel="sponsored noopener">
-  <img src="simpsons-geek-0019.jpg" alt="Meias Simpsons cano longo" loading="lazy"><div class="info"><div class="nome">Meias Simpsons cano longo</div>
-  <div class="btn">Ver na Shopee</div></div></a><a class="card" href="https://meli.la/2ds4kPm" target="_blank" rel="sponsored noopener">
-  <img src="simpsons-geek-0020.jpg" alt="Almofada rosquinha (donut) 40 cm" loading="lazy"><div class="info"><div class="nome">Almofada rosquinha (donut) 40 cm</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://meli.la/2iNjX6b" target="_blank" rel="sponsored noopener">
-  <img src="simpsons-geek-0021.jpg" alt="Placa Área restrita não entre (Simpsons) 20x20" loading="lazy"><div class="info"><div class="nome">Placa Área restrita não entre (Simpsons) 20x20</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://meli.la/31bKiCe" target="_blank" rel="sponsored noopener">
-  <img src="simpsons-geek-0022.jpg" alt="Boneco articulado Homer 7 cm" loading="lazy"><div class="info"><div class="nome">Boneco articulado Homer 7 cm</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://meli.la/1Rp5jDp" target="_blank" rel="sponsored noopener">
-  <img src="simpsons-geek-0023.jpg" alt="Quadro mosaico Bar do Moe 5 peças" loading="lazy"><div class="info"><div class="nome">Quadro mosaico Bar do Moe 5 peças</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://meli.la/2in71LX" target="_blank" rel="sponsored noopener">
-  <img src="simpsons-geek-0024.jpg" alt="Luminoso LED Moe&#x27;s Bar" loading="lazy"><div class="info"><div class="nome">Luminoso LED Moe&#x27;s Bar</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a></div></section><section id="naruto" data-busca="achados do meu jeito ninja (naruto) manto akatsuki + colar e anel anel akatsuki quadro olhos naruto (doujutsus) 23x33 luminária 3d itachi estátua pain 23 cm pvc blind box naruto 10 cm adesivo de parede mangá naruto 0,5x3 m kurama 19 cm (raposa de 9 caudas)">
-  <div class="cab"><img class="capa" src="naruto-capa.jpg" alt="achados do meu jeito ninja (Naruto)" loading="lazy"><h2>achados do meu jeito ninja (Naruto)</h2></div>
-  <div class="grade"><a class="card" href="https://meli.la/28dk8oq" target="_blank" rel="sponsored noopener">
-  <img src="naruto-geek-0025.jpg" alt="Manto Akatsuki + colar e anel" loading="lazy"><div class="info"><div class="nome">Manto Akatsuki + colar e anel</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://s.shopee.com.br/5qAaiXYWXN" target="_blank" rel="sponsored noopener">
-  <img src="naruto-geek-0026.jpg" alt="Anel Akatsuki" loading="lazy"><div class="info"><div class="nome">Anel Akatsuki</div>
-  <div class="btn">Ver na Shopee</div></div></a><a class="card" href="https://meli.la/1Umvqnc" target="_blank" rel="sponsored noopener">
-  <img src="naruto-geek-0027.jpg" alt="Quadro olhos Naruto (Doujutsus) 23x33" loading="lazy"><div class="info"><div class="nome">Quadro olhos Naruto (Doujutsus) 23x33</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://meli.la/1MCKRio" target="_blank" rel="sponsored noopener">
-  <img src="naruto-geek-0028.jpg" alt="Luminária 3D Itachi" loading="lazy"><div class="info"><div class="nome">Luminária 3D Itachi</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://meli.la/28kcNbk" target="_blank" rel="sponsored noopener">
-  <img src="naruto-geek-0029.jpg" alt="Estátua Pain 23 cm PVC" loading="lazy"><div class="info"><div class="nome">Estátua Pain 23 cm PVC</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://meli.la/1gzxhMx" target="_blank" rel="sponsored noopener">
-  <img src="naruto-geek-0030.jpg" alt="Blind box Naruto 10 cm" loading="lazy"><div class="info"><div class="nome">Blind box Naruto 10 cm</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://meli.la/2oUMAZa" target="_blank" rel="sponsored noopener">
-  <img src="naruto-geek-0031.jpg" alt="Adesivo de parede mangá Naruto 0,5x3 m" loading="lazy"><div class="info"><div class="nome">Adesivo de parede mangá Naruto 0,5x3 m</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://meli.la/2vj4TD8" target="_blank" rel="sponsored noopener">
-  <img src="naruto-geek-0032.jpg" alt="Kurama 19 cm (raposa de 9 caudas)" loading="lazy"><div class="info"><div class="nome">Kurama 19 cm (raposa de 9 caudas)</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a></div></section><section id="vingadores" data-busca="achados pra sua casa no tema vingadores funko pop doutor destino 1636 luminária cubo led marvel (mdf) escudo do capitão américa de metal com base (30 cm) mão do hulk de parede (rachadura 3d, 13 cm) manopla do infinito do thanos kit 8 quadros de herói adesivo de parede vingadores &quot;buraco 3d&quot; (40 cm) mjolnir, martelo do thor com base (30 cm)">
-  <div class="cab"><img class="capa" src="vingadores-capa.jpg" alt="achados pra sua casa no tema Vingadores" loading="lazy"><h2>achados pra sua casa no tema Vingadores</h2></div>
-  <div class="grade"><a class="card" href="https://meli.la/2QxQuRV" target="_blank" rel="sponsored noopener">
-  <img src="vingadores-geek-0001.jpg" alt="Funko Pop Doutor Destino 1636" loading="lazy"><div class="info"><div class="nome">Funko Pop Doutor Destino 1636</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://s.shopee.com.br/115K15o9Rt" target="_blank" rel="sponsored noopener">
-  <img src="vingadores-geek-0002.jpg" alt="Luminária cubo LED Marvel (MDF)" loading="lazy"><div class="info"><div class="nome">Luminária cubo LED Marvel (MDF)</div>
-  <div class="btn">Ver na Shopee</div></div></a><a class="card" href="https://s.shopee.com.br/2qWyCjjAoQ" target="_blank" rel="sponsored noopener">
-  <img src="vingadores-geek-0003.jpg" alt="Escudo do Capitão América de metal com base (30 cm)" loading="lazy"><div class="info"><div class="nome">Escudo do Capitão América de metal com base (30 cm)</div>
-  <div class="btn">Ver na Shopee</div></div></a><a class="card" href="https://meli.la/2k6XUJC" target="_blank" rel="sponsored noopener">
-  <img src="vingadores-geek-0004.jpg" alt="Mão do Hulk de parede (rachadura 3D, 13 cm)" loading="lazy"><div class="info"><div class="nome">Mão do Hulk de parede (rachadura 3D, 13 cm)</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://meli.la/27darrz" target="_blank" rel="sponsored noopener">
-  <img src="vingadores-geek-0005.jpg" alt="Manopla do Infinito do Thanos" loading="lazy"><div class="info"><div class="nome">Manopla do Infinito do Thanos</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://meli.la/2jobC2s" target="_blank" rel="sponsored noopener">
-  <img src="vingadores-geek-0006.jpg" alt="Kit 8 quadros de herói" loading="lazy"><div class="info"><div class="nome">Kit 8 quadros de herói</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://meli.la/2T31S4P" target="_blank" rel="sponsored noopener">
-  <img src="vingadores-geek-0007.jpg" alt="Adesivo de parede Vingadores &quot;buraco 3D&quot; (40 cm)" loading="lazy"><div class="info"><div class="nome">Adesivo de parede Vingadores &quot;buraco 3D&quot; (40 cm)</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://s.shopee.com.br/5VXjNLXM75" target="_blank" rel="sponsored noopener">
-  <img src="vingadores-geek-0008.jpg" alt="Mjolnir, martelo do Thor com base (30 cm)" loading="lazy"><div class="info"><div class="nome">Mjolnir, martelo do Thor com base (30 cm)</div>
-  <div class="btn">Ver na Shopee</div></div></a></div></section><section id="onepiece" data-busca="achados dignos do rei dos piratas (one piece) kit 2 akuma no mi (mera mera + gomu gomu) caneca one piece boca embaixo (luffy/zoro/chopper) placa cartaz wanted one piece 15x20 chapéu de palha do luffy (palha natural) mousepad gamer símbolos piratas one piece boneco luffy gear 5 nika (pvc) bandeira jolly roger chapéu de palha 70x100 abajur led 3d thousand sunny">
-  <div class="cab"><img class="capa" src="onepiece-capa.jpg" alt="achados dignos do Rei dos Piratas (One Piece)" loading="lazy"><h2>achados dignos do Rei dos Piratas (One Piece)</h2></div>
-  <div class="grade"><a class="card" href="https://meli.la/1cWY33w" target="_blank" rel="sponsored noopener">
-  <img src="onepiece-geek-0009.jpg" alt="Kit 2 Akuma no Mi (Mera Mera + Gomu Gomu)" loading="lazy"><div class="info"><div class="nome">Kit 2 Akuma no Mi (Mera Mera + Gomu Gomu)</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://s.shopee.com.br/6fjhXM0OPS" target="_blank" rel="sponsored noopener">
-  <img src="onepiece-geek-0010.jpg" alt="Caneca One Piece boca embaixo (Luffy/Zoro/Chopper)" loading="lazy"><div class="info"><div class="nome">Caneca One Piece boca embaixo (Luffy/Zoro/Chopper)</div>
-  <div class="btn">Ver na Shopee</div></div></a><a class="card" href="https://s.shopee.com.br/W94C0X4WE" target="_blank" rel="sponsored noopener">
-  <img src="onepiece-geek-0011.jpg" alt="Placa cartaz Wanted One Piece 15x20" loading="lazy"><div class="info"><div class="nome">Placa cartaz Wanted One Piece 15x20</div>
-  <div class="btn">Ver na Shopee</div></div></a><a class="card" href="https://meli.la/2ysDZyf" target="_blank" rel="sponsored noopener">
-  <img src="onepiece-geek-0012.jpg" alt="Chapéu de palha do Luffy (palha natural)" loading="lazy"><div class="info"><div class="nome">Chapéu de palha do Luffy (palha natural)</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://s.shopee.com.br/9fNJ6O19t1" target="_blank" rel="sponsored noopener">
-  <img src="onepiece-geek-0013.jpg" alt="Mousepad gamer símbolos piratas One Piece" loading="lazy"><div class="info"><div class="nome">Mousepad gamer símbolos piratas One Piece</div>
-  <div class="btn">Ver na Shopee</div></div></a><a class="card" href="https://meli.la/18neHpT" target="_blank" rel="sponsored noopener">
-  <img src="onepiece-geek-0014.jpg" alt="Boneco Luffy Gear 5 Nika (PVC)" loading="lazy"><div class="info"><div class="nome">Boneco Luffy Gear 5 Nika (PVC)</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a><a class="card" href="https://s.shopee.com.br/5LEJwssflK" target="_blank" rel="sponsored noopener">
-  <img src="onepiece-geek-0015.jpg" alt="Bandeira Jolly Roger Chapéu de Palha 70x100" loading="lazy"><div class="info"><div class="nome">Bandeira Jolly Roger Chapéu de Palha 70x100</div>
-  <div class="btn">Ver na Shopee</div></div></a><a class="card" href="https://meli.la/1jeZG6S" target="_blank" rel="sponsored noopener">
-  <img src="onepiece-geek-0016.jpg" alt="Abajur LED 3D Thousand Sunny" loading="lazy"><div class="info"><div class="nome">Abajur LED 3D Thousand Sunny</div>
-  <div class="btn">Ver no Mercado Livre</div></div></a></div></section></main>
-<footer>@nerdlab.achados no Instagram e no TikTok</footer>
+<header><img class="avatar" src="avatar.jpg" alt=""><h1>NerdLab</h1><div class="frase">achados geek pra decorar o quarto e presentear: anime, filme, série, herói e jogo</div></header>
+<main>
+<div class="como"><b>Como funciona:</b> escolha um tema, veja os produtos e compre direto na loja (Mercado Livre ou Shopee), com o pagamento, a entrega e a garantia da própria loja. A NerdLab não vende nem entrega produtos.</div>
+<input class="busca" placeholder="Procurar achado (ex.: caneca, luminária)..." oninput="buscar(this.value)">
+<div class="chips"><button class="chip on" data-c="">Todos</button><button class="chip" data-c="Animes">Animes</button><button class="chip" data-c="Heróis">Heróis</button><button class="chip" data-c="Desenhos">Desenhos</button></div>
+<div class="temas" id="temas"><a class="tema" href="simpsons.html" data-c="Desenhos">
+<img src="simpsons-capa.jpg" alt="" loading="lazy"><div class="tt"><span>Desenhos · 8 achados</span><b>Achados que o Homer aprovaria</b></div></a><a class="tema" href="naruto.html" data-c="Animes">
+<img src="naruto-capa.jpg" alt="" loading="lazy"><div class="tt"><span>Animes · 8 achados</span><b>Achados do meu jeito ninja</b></div></a><a class="tema" href="vingadores.html" data-c="Heróis">
+<img src="vingadores-capa.jpg" alt="" loading="lazy"><div class="tt"><span>Heróis · 8 achados</span><b>Achados pra sua casa no tema Vingadores</b></div></a><a class="tema" href="onepiece.html" data-c="Animes">
+<img src="onepiece-capa.jpg" alt="" loading="lazy"><div class="tt"><span>Animes · 8 achados</span><b>Achados dignos do Rei dos Piratas</b></div></a></div>
+<div class="grade" id="res" hidden></div>
+<p class="vazio" id="nada" hidden>Nada encontrado. Tenta outra palavra.</p>
+</main>
+<footer>
+<p><b>Sobre a NerdLab:</b> curadoria de produtos geek (anime, filmes, séries, heróis e jogos) pra decorar o quarto e presentear.</p>
+<p>Alguns links desta página são links de afiliado das lojas. O preço pra você é o mesmo.</p>
+<p>Esta página não tem formulário e não coleta seus dados. Ao clicar num produto você vai pro site da loja, que tem a própria política de privacidade.</p>
+</footer>
 <script>
-function filtrar(q){q=q.toLowerCase().trim();document.querySelectorAll('section').forEach(s=>{
-  s.style.display=!q||s.dataset.busca.includes(q)?'':'none'})}
-</script></body></html>
+var P=[{"n": "Relógio de pêndulo Duff / Moe's (MDF)", "p": "R$ 64,90", "l": "Mercado Livre", "u": "https://meli.la/24Rb8q4", "i": "simpsons-real-geek-0017.jpg", "m": "4,7 · mais de 100 vendidos · Mercado Livre", "a": "simpsons", "t": "Achados que o Homer aprovaria"}, {"n": "Caneca Duff Beer porcelana 300 ml", "p": "R$ 28,00", "l": "Mercado Livre", "u": "https://meli.la/2gnZGkk", "i": "simpsons-real-geek-0018.jpg", "m": "5,0 · mais de 50 vendidos · Mercado Livre", "a": "simpsons", "t": "Achados que o Homer aprovaria"}, {"n": "Meias Simpsons cano longo", "p": "R$ 16,39", "l": "Shopee", "u": "https://s.shopee.com.br/2LaiYd3eQ0", "i": "simpsons-real-geek-0019.jpg", "m": "4,9 · 1mil+ vendas · Shopee", "a": "simpsons", "t": "Achados que o Homer aprovaria"}, {"n": "Almofada rosquinha (donut) 40 cm", "p": "R$ 63,79", "l": "Mercado Livre", "u": "https://meli.la/2ds4kPm", "i": "simpsons-real-geek-0020.jpg", "m": "5,0 · mais de 100 vendidos · Mercado Livre", "a": "simpsons", "t": "Achados que o Homer aprovaria"}, {"n": "Placa Área restrita não entre (Simpsons) 20x20", "p": "R$ 26,00", "l": "Mercado Livre", "u": "https://meli.la/2iNjX6b", "i": "simpsons-real-geek-0021.jpg", "m": "4,9 · mais de 100 vendidos · Mercado Livre", "a": "simpsons", "t": "Achados que o Homer aprovaria"}, {"n": "Boneco articulado Homer 7 cm", "p": "R$ 78,00", "l": "Mercado Livre", "u": "https://meli.la/31bKiCe", "i": "simpsons-real-geek-0022.jpg", "m": "4,8 · mais de 100 vendidos · Mercado Livre", "a": "simpsons", "t": "Achados que o Homer aprovaria"}, {"n": "Quadro mosaico Bar do Moe 5 peças", "p": "R$ 47,00", "l": "Mercado Livre", "u": "https://meli.la/1Rp5jDp", "i": "simpsons-real-geek-0023.jpg", "m": "4,8 · mais de 100 vendidos · Mercado Livre", "a": "simpsons", "t": "Achados que o Homer aprovaria"}, {"n": "Luminoso LED Moe's Bar", "p": "R$ 315,00", "l": "Mercado Livre", "u": "https://meli.la/2in71LX", "i": "simpsons-real-geek-0024.jpg", "m": "4,9 · mais de 100 vendidos · Mercado Livre", "a": "simpsons", "t": "Achados que o Homer aprovaria"}, {"n": "Manto Akatsuki + colar e anel", "p": "R$ 74,00", "l": "Mercado Livre", "u": "https://meli.la/28dk8oq", "i": "naruto-real-geek-0025.jpg", "m": "4,9 · mais de 1000 vendidos · Mercado Livre", "a": "naruto", "t": "Achados do meu jeito ninja"}, {"n": "Anel Akatsuki", "p": "R$ 8,40", "l": "Shopee", "u": "https://s.shopee.com.br/5qAaiXYWXN", "i": "naruto-real-geek-0026.jpg", "m": "4,8 · 703 vendas · Shopee", "a": "naruto", "t": "Achados do meu jeito ninja"}, {"n": "Quadro olhos Naruto (Doujutsus) 23x33", "p": "R$ 36,00", "l": "Mercado Livre", "u": "https://meli.la/1Umvqnc", "i": "naruto-real-geek-0027.jpg", "m": "4,8 · mais de 50 vendidos · Mercado Livre", "a": "naruto", "t": "Achados do meu jeito ninja"}, {"n": "Luminária 3D Itachi", "p": "R$ 49,00", "l": "Mercado Livre", "u": "https://meli.la/1MCKRio", "i": "naruto-real-geek-0028.jpg", "m": "4,8 · mais de 50 vendidos · Mercado Livre", "a": "naruto", "t": "Achados do meu jeito ninja"}, {"n": "Estátua Pain 23 cm PVC", "p": "R$ 39,00", "l": "Mercado Livre", "u": "https://meli.la/28kcNbk", "i": "naruto-real-geek-0029.jpg", "m": "4,9 · mais de 100 vendidos · Mercado Livre", "a": "naruto", "t": "Achados do meu jeito ninja"}, {"n": "Blind box Naruto 10 cm", "p": "R$ 59,00", "l": "Mercado Livre", "u": "https://meli.la/1gzxhMx", "i": "naruto-real-geek-0030.jpg", "m": "4,8 · mais de 500 vendidos · Mercado Livre", "a": "naruto", "t": "Achados do meu jeito ninja"}, {"n": "Adesivo de parede mangá Naruto 0,5x3 m", "p": "R$ 54,00", "l": "Mercado Livre", "u": "https://meli.la/2oUMAZa", "i": "naruto-real-geek-0031.jpg", "m": "5,0 · mais de 100 vendidos · Mercado Livre", "a": "naruto", "t": "Achados do meu jeito ninja"}, {"n": "Kurama 19 cm (raposa de 9 caudas)", "p": "R$ 98,00", "l": "Mercado Livre", "u": "https://meli.la/2vj4TD8", "i": "naruto-real-geek-0032.jpg", "m": "4,9 · mais de 50 vendidos · Mercado Livre", "a": "naruto", "t": "Achados do meu jeito ninja"}, {"n": "Funko Pop Doutor Destino 1636", "p": "R$ 169,90", "l": "Mercado Livre", "u": "https://meli.la/2QxQuRV", "i": "vingadores-real-geek-0001.jpg", "m": "mais de 5 vendidos · Mercado Livre", "a": "vingadores", "t": "Achados pra sua casa no tema Vingadores"}, {"n": "Luminária cubo LED Marvel (MDF)", "p": "R$ 24,90", "l": "Shopee", "u": "https://s.shopee.com.br/115K15o9Rt", "i": "vingadores-real-geek-0002.jpg", "m": "188 vendas · Shopee", "a": "vingadores", "t": "Achados pra sua casa no tema Vingadores"}, {"n": "Escudo do Capitão América de metal com base (30 cm)", "p": "R$ 56,99", "l": "Shopee", "u": "https://s.shopee.com.br/2qWyCjjAoQ", "i": "vingadores-real-geek-0003.jpg", "m": "273 vendas · Shopee", "a": "vingadores", "t": "Achados pra sua casa no tema Vingadores"}, {"n": "Mão do Hulk de parede (rachadura 3D, 13 cm)", "p": "R$ 37,90", "l": "Mercado Livre", "u": "https://meli.la/2k6XUJC", "i": "vingadores-real-geek-0004.jpg", "m": "5,0 · mais de 50 vendidos · Mercado Livre", "a": "vingadores", "t": "Achados pra sua casa no tema Vingadores"}, {"n": "Manopla do Infinito do Thanos", "p": "R$ 89,90", "l": "Mercado Livre", "u": "https://meli.la/27darrz", "i": "vingadores-real-geek-0005.jpg", "m": "4,8 · mais de 25 vendidos · Mercado Livre", "a": "vingadores", "t": "Achados pra sua casa no tema Vingadores"}, {"n": "Kit 8 quadros de herói", "p": "R$ 44,64", "l": "Mercado Livre", "u": "https://meli.la/2jobC2s", "i": "vingadores-real-geek-0006.jpg", "m": "4,9 · mais de 100 vendidos · Mercado Livre", "a": "vingadores", "t": "Achados pra sua casa no tema Vingadores"}, {"n": "Adesivo de parede Vingadores \"buraco 3D\" (40 cm)", "p": "R$ 30,90", "l": "Mercado Livre", "u": "https://meli.la/2T31S4P", "i": "vingadores-real-geek-0007.jpg", "m": "mais de 25 vendidos · Mercado Livre", "a": "vingadores", "t": "Achados pra sua casa no tema Vingadores"}, {"n": "Mjolnir, martelo do Thor com base (30 cm)", "p": "R$ 65,99", "l": "Shopee", "u": "https://s.shopee.com.br/5VXjNLXM75", "i": "vingadores-real-geek-0008.jpg", "m": "4,8 · 456 vendas · Shopee", "a": "vingadores", "t": "Achados pra sua casa no tema Vingadores"}, {"n": "Kit 2 Akuma no Mi (Mera Mera + Gomu Gomu)", "p": "R$ 62,99", "l": "Mercado Livre", "u": "https://meli.la/1cWY33w", "i": "onepiece-real-geek-0009.jpg", "m": "5,0 · mais de 25 vendidos · Mercado Livre", "a": "onepiece", "t": "Achados dignos do Rei dos Piratas"}, {"n": "Caneca One Piece boca embaixo (Luffy/Zoro/Chopper)", "p": "R$ 29,90", "l": "Shopee", "u": "https://s.shopee.com.br/6fjhXM0OPS", "i": "onepiece-real-geek-0010.jpg", "m": "4,9 · 2 mil+ vendas · Shopee", "a": "onepiece", "t": "Achados dignos do Rei dos Piratas"}, {"n": "Placa cartaz Wanted One Piece 15x20", "p": "R$ 10,00", "l": "Shopee", "u": "https://s.shopee.com.br/W94C0X4WE", "i": "onepiece-real-geek-0011.jpg", "m": "4,8 · 587 vendas · Shopee", "a": "onepiece", "t": "Achados dignos do Rei dos Piratas"}, {"n": "Chapéu de palha do Luffy (palha natural)", "p": "R$ 46,45", "l": "Mercado Livre", "u": "https://meli.la/2ysDZyf", "i": "onepiece-real-geek-0012.jpg", "m": "4,8 · mais de 1000 vendidos · Mercado Livre", "a": "onepiece", "t": "Achados dignos do Rei dos Piratas"}, {"n": "Mousepad gamer símbolos piratas One Piece", "p": "R$ 21,50", "l": "Shopee", "u": "https://s.shopee.com.br/9fNJ6O19t1", "i": "onepiece-real-geek-0013.jpg", "m": "4,6 · 398 vendas · Shopee", "a": "onepiece", "t": "Achados dignos do Rei dos Piratas"}, {"n": "Boneco Luffy Gear 5 Nika (PVC)", "p": "R$ 39,38", "l": "Mercado Livre", "u": "https://meli.la/18neHpT", "i": "onepiece-real-geek-0014.jpg", "m": "4,8 · mais de 500 vendidos · Mercado Livre", "a": "onepiece", "t": "Achados dignos do Rei dos Piratas"}, {"n": "Bandeira Jolly Roger Chapéu de Palha 70x100", "p": "R$ 24,90", "l": "Shopee", "u": "https://s.shopee.com.br/5LEJwssflK", "i": "onepiece-real-geek-0015.jpg", "m": "4,9 · 510 vendas · Shopee", "a": "onepiece", "t": "Achados dignos do Rei dos Piratas"}, {"n": "Abajur LED 3D Thousand Sunny", "p": "R$ 59,90", "l": "Mercado Livre", "u": "https://meli.la/1jeZG6S", "i": "onepiece-real-geek-0016.jpg", "m": "4,8 · mais de 100 vendidos · Mercado Livre", "a": "onepiece", "t": "Achados dignos do Rei dos Piratas"}];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function sem(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function buscar(q){q=sem(q.trim());var t=document.getElementById('temas'),r=document.getElementById('res'),n=document.getElementById('nada'),c=document.querySelector('.chips');
+ if(q.length<2){t.hidden=false;c.hidden=false;r.hidden=true;n.hidden=true;return}
+ var a=P.filter(function(p){return sem(p.n+' '+p.t).indexOf(q)>-1});
+ r.innerHTML=a.map(function(p){return '<div class="card">'+(p.i?'<img src="'+esc(p.i)+'" alt="" loading="lazy">':'')+'<div class="info"><div class="nome">'+esc(p.n)+'</div><div class="preco">'+esc(p.p)+'</div><div class="meta">'+esc(p.m)+'</div><div class="de">do tema <a href="'+esc(p.a)+'.html">'+esc(p.t)+'</a></div><a class="btn" href="'+esc(p.u)+'" target="_blank" rel="sponsored noopener">Ver '+(p.l=='Mercado Livre'?'no ':'na ')+esc(p.l)+'</a></div></div>'}).join('');
+ t.hidden=true;c.hidden=true;r.hidden=!a.length;n.hidden=!!a.length}
+document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x==b)});
+ document.querySelectorAll('.tema').forEach(function(t){t.hidden=!!b.dataset.c&&t.dataset.c!=b.dataset.c})}});
+</script>
+</body></html>
